@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "KisanMandi"
+description = "A responsive digital mandi platform for Indian farmers to list crops, find markets, generate selling tokens, and track smart queues, with separate admin operations for markets and transactions."
+version = "1.0.0"
+id = "artifacts/kisanmandi"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24456
+
+[services.development]
+run = "pnpm --filter @workspace/kisanmandi run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kisanmandi", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kisanmandi/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24456"
+BASE_PATH = "/"
